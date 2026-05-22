@@ -1,0 +1,1 @@
+{"compilerOptions":{"baseUrl":"."},"include":["src", "ckeditor5/src/customButton.js", "ckeditor5/src/ImageBankPlugin.js"]}

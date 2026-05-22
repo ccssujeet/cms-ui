@@ -1,0 +1,30 @@
+export default function handler(req, res) {
+  res.status(200).json({
+    NEXT_PUBLIC_IMAGEURL:
+      process.env.NEXT_PUBLIC_IMAGEURL || '',
+
+    NEXT_PUBLIC_API_BASE_URL:
+      process.env.NEXT_PUBLIC_API_BASE_URL || '',
+
+    NEXT_PUBLIC_EN_PREVIEW_API_BASE_URL:
+      process.env.NEXT_PUBLIC_EN_PREVIEW_API_BASE_URL || '',
+
+    NEXT_PUBLIC_HI_PREVIEW_API_BASE_URL:
+      process.env.NEXT_PUBLIC_HI_PREVIEW_API_BASE_URL || '',
+
+    NEXT_PUBLIC_SOCKET_SERVER_URL:
+      process.env.NEXT_PUBLIC_SOCKET_SERVER_URL || '',
+
+    NEXT_PUBLIC_IMAGE_DOMAIN_URL:
+      process.env.NEXT_PUBLIC_IMAGE_DOMAIN_URL || '',
+
+    NEXT_PUBLIC_DAILY_FEED_CATEGORY_ID:
+      process.env.NEXT_PUBLIC_DAILY_FEED_CATEGORY_ID || '',
+
+    NEXT_PUBLIC_DAILY_FEED_CHANNEL_ID:
+      process.env.NEXT_PUBLIC_DAILY_FEED_CHANNEL_ID || '',
+
+    NEXT_PUBLIC_CMS_API_BASE_PATH:
+      process.env.NEXT_PUBLIC_CMS_API_BASE_PATH || '',
+  })
+}

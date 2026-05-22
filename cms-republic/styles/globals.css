@@ -1,0 +1,291 @@
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  --ck-z-default: 100;
+  --ck-z-modal: calc(var(--ck-z-default) + 999);
+}
+
+#__next {
+  height: 100%;
+}
+
+code {
+  font-family: 'Inter', sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue';
+  padding: 0.1rem 0.4rem;
+  font-size: 90%;
+  color: #d400ff;
+  border-radius: 0.1335rem;
+}
+
+code:not([class*='language-']):before,
+code:not([class*='language-']):after {
+  content: '`';
+}
+
+code[class*='language-'] {
+  padding: 0;
+}
+
+.Toastify__toast-container {
+  z-index: 200000;
+}
+
+/* override TagsInput component CSS  */
+.rti--container {
+  --rti-bg: #fff !important;
+  --rti-border: #ccc !important;
+  --rti-main: #e53e3e !important;
+  --rti-radius: 0.5rem !important;
+  --rti-s: 0.5rem !important;
+  --rti-tag: #edf2f7 !important;
+  --rti-tag-remove: #e53e3e !important;
+  --rti-tag-padding: 0.1rem 1rem !important;
+  line-height: 2.2 !important;
+}
+
+.rti--input::placeholder {
+  color: #a5a6b1 !important;
+  opacity: 1 !important;
+}
+
+.rti--input {
+  width: 100% !important;
+}
+
+::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  background-color: #f5f5f5;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background-color: #f5f5f5;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+  background-color: #d62929;
+  min-height: 100px;
+}
+
+.grid-item {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0.5em;
+  cursor: grab;
+
+  :active {
+    cursor: grabbing;
+  }
+}
+
+/* CSS for the dark overlay on hover */
+.image-card .hover-opacity {
+  position: relative;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.image-card .hover-opacity:hover {
+  opacity: 0.7;
+  /* Reduce opacity to darken the image */
+}
+
+.image-card .image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* Dark background color with 0.5 opacity */
+  opacity: 0;
+  /* Initially hidden */
+  transition: opacity 0.3s ease-in-out;
+}
+
+.image-card:hover .image-overlay {
+  opacity: 1;
+  /* Show the overlay on hover */
+}
+
+.red {
+  background-color: #ffe4e4;
+}
+
+.contentWrapper {
+  max-width: 1200px;
+  width: calc(100% - 120px);
+  margin: 0 auto;
+}
+
+.mockupwrap {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  gap: 16px;
+  height: 100vh;
+  align-items: center;
+}
+
+.desktopframe {
+  width: 50%;
+}
+
+.tabframe {
+  width: 30%;
+}
+
+.mobframe {
+  width: 20%;
+}
+
+.idframe {
+  width: 100%;
+  position: relative;
+}
+
+.idframe img {
+  width: 100%;
+}
+
+.displayFrame {
+  display: block;
+  position: absolute;
+  width: 97.65%;
+  height: 66%;
+  margin: 0 auto;
+  top: 3.5%;
+  left: 0;
+  right: 0;
+  background-color: #151515;
+  overflow-x: hidden;
+}
+
+.displayFrame iframe {
+  left: 0;
+  top: 0;
+  position: absolute;
+  width: 332%;
+  height: 332%;
+  border: 0;
+  -ms-zoom: 0.5;
+  zoom: 0.5;
+  -moz-transform: scale(0.3);
+  -moz-transform-origin: 0 0;
+  -o-transform: scale(0.3);
+  -o-transform-origin: 0 0;
+  -webkit-transform: scale(0.3);
+  -webkit-transform-origin: 0 0;
+  transform: scale(0.3);
+  transform-origin: 0 0;
+}
+
+.displaytabframe {
+  display: block;
+  position: absolute;
+  width: 97.65%;
+  height: 86%;
+  margin: 0 auto;
+  top: 3.5%;
+  left: 0;
+  right: 0;
+  background-color: #151515;
+  overflow-x: hidden;
+}
+
+.displaytabframe iframe {
+  left: 0;
+  top: 0;
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  border: 0;
+  -ms-zoom: 0.5;
+  zoom: 0.5;
+  -moz-transform: scale(0.5);
+  -moz-transform-origin: 0 0;
+  -o-transform: scale(0.5);
+  -o-transform-origin: 0 0;
+  -webkit-transform: scale(0.5);
+  -webkit-transform-origin: 0 0;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+}
+
+.displaymobframe {
+  display: block;
+  position: absolute;
+  width: 92.65%;
+  height: 87.5%;
+  margin: 0 auto;
+  top: 3.5%;
+  left: 0;
+  right: 0;
+  background-color: #151515;
+  overflow-x: hidden;
+}
+
+.displaymobframe iframe {
+  left: 0;
+  top: 0;
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  border: 0;
+  -ms-zoom: 0.5;
+  zoom: 0.5;
+  -moz-transform: scale(0.5);
+  -moz-transform-origin: 0 0;
+  -o-transform: scale(0.5);
+  -o-transform-origin: 0 0;
+  -webkit-transform: scale(0.5);
+  -webkit-transform-origin: 0 0;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+}
+
+.ck-body-wrapper {
+  z-index: 99999999 !important;
+}
+
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+  display: none;
+}
+
+.highlighted-row,
+.highlighted-row:hover {
+  font-weight: normal;
+  font-size: large;
+  color: #000;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.aspect-video {
+  aspect-ratio: 16/9;
+}
+
+.css-mvpv19-MuiGrid-root {
+  display: table-row !important;
+}
+
+.css-mvpv19-MuiGrid-root {
+  margin-bottom: 8px !important;
+}
