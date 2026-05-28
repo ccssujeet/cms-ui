@@ -1,0 +1,124 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: republic-cms
+  namespace: republic-cms
+
+  labels:
+    app: republic-cms
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: republic-cms
+
+  template:
+    metadata:
+      labels:
+        app: republic-cms
+
+    spec:
+      containers:
+        - name: republic-cms
+
+          image: asia-south1-docker.pkg.dev/dev-test-371111/dev-repo/republic-cms:latest
+
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8008
+
+          # =========================
+          # RUNTIME ENV
+          # =========================
+          envFrom:
+            - secretRef:
+                name: republic-cms-secret
+
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "1Gi"
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8008
+
+            initialDelaySeconds: 120
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 5
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8008
+
+            initialDelaySeconds: 60
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 5
+            
+            
+            
+##################service
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: republic-cms-service
+  namespace: republic-cms
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: republic-cms
+
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8008
+
+
+################sercretes 
+
+apiVersion: v1
+kind: Secret
+
+metadata:
+  name: republic-cms-secret
+  namespace: republic-cms
+
+type: Opaque
+
+stringData:
+
+  NODE_ENV: "production"
+
+  NEXT_PUBLIC_IMAGEURL: "https://dev-en-featureapi.republicworld.com/api/"
+
+  NEXT_PUBLIC_API_BASE_URL: "https://dev-en-cmsapi.republicworld.com/api/"
+
+  NEXT_PUBLIC_CMS_API_BASE_PATH: "https://dev-en-cmsapi.republicworld.com/api/"
+
+  NEXT_PUBLIC_EN_PREVIEW_API_BASE_URL: "https://prev-qa.republicworld.com"
+
+  NEXT_PUBLIC_HI_PREVIEW_API_BASE_URL: "https://prev-hin.republicworld.com/"
+
+  NEXT_PUBLIC_SOCKET_SERVER_URL: "https://dev-en-cmsapi.republicworld.com/"
+
+  NEXT_PUBLIC_IMAGE_DOMAIN_URL: "https://storage.googleapis.com/vision-prod/"
+
+  NEXT_PUBLIC_DAILY_FEED_CATEGORY_ID: "69dc894279886d1a6c62cb49"
+
+  NEXT_PUBLIC_DAILY_FEED_CHANNEL_ID: "69dcee237fbf3f8e95b19b2e"            
